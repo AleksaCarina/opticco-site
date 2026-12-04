@@ -60,8 +60,9 @@
   };
   links.concat($$('.menu-cta', menu)).forEach(function (a) {
     a.addEventListener('click', function (e) {
-      e.preventDefault();
       var hash = a.getAttribute('href');
+      if (hash.charAt(0) !== '#') return;
+      e.preventDefault();
       close(false, true);
       setTimeout(function () { goTo(hash); }, reduce ? 0 : 280);
     });
@@ -98,7 +99,7 @@
     a.addEventListener('blur', function () { if (!navWrap.matches(':hover')) pillTo(null); });
   });
   navWrap.addEventListener('pointerleave', function () { pillTo(null); });
-  var spyTargets = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var spyTargets = navLinks.map(function (a) { var h = a.getAttribute('href'); return h.charAt(0) === '#' ? document.querySelector(h) : null; });
   var spy = function () {
     var line = window.innerHeight * 0.4, act = -1;
     spyTargets.forEach(function (s, i) { if (!s) return; var r = s.getBoundingClientRect(); if (r.top <= line && r.bottom > line) act = i; });
@@ -684,7 +685,7 @@
         if (n.nodeType === 3) { out.push(n.nodeValue); return; }
         if (n.nodeType !== 1) return;
         var t = n.tagName;
-        if (t === 'SCRIPT' || t === 'STYLE' || t === 'SVG' || t === 'CANVAS' || t === 'svg' || n.getAttribute('aria-hidden') === 'true' || t === 'FORM') return;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'SVG' || t === 'CANVAS' || t === 'svg' || n.getAttribute('aria-hidden') === 'true' || t === 'FORM' || n.classList.contains('ab-bio-short') || n.classList.contains('ab-base')) return;   // the short bio and the card's front repeat the long text
         for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
         if (/^(P|H1|H2|H3|H4|LI|DIV|ARTICLE|SECTION)$/.test(t)) out.push('\n');
       };

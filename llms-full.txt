@@ -150,7 +150,114 @@ Contact Opticco for custom optics design, optical assembly prototyping and manuf
 
 aleksa.pjanic@opticco.tech
 
+## Founder
+
+Aleksa Pjanic, Founder & CEO, in his own words:
+
+I founded Opticco LLC after earning my master’s degree in electrical engineering from Northwestern University. For my thesis, I built and tested an echelle spectrometer, an instrument that distinguishes closely spaced wavelengths of light. That prototype laid the groundwork for the instruments we build today.
+
+As CEO, I lead the design and testing of compact spectrometers for research laboratories. I work on everything from carbon fiber frames that hold the optics in alignment to interchangeable slits that control how much light enters the instrument. My goal is to make high-resolution spectroscopy accessible to researchers with limited budgets and bench space.
+
 ## Contact
 
 - [Email Aleksa Pjanic, Founder & CEO](mailto:aleksa.pjanic@opticco.tech)
 - Opticco LLC · Illinois, United States
+
+## Blog posts
+
+### How to Build an Echelle Spectrometer and Test Its Resolution
+
+https://opticco.tech/blog/building-an-echelle-spectrometer/ · Aleksa Pjanic, Founder & CEO · 2026-12-04
+
+One neon emission line showed up three times on the camera of the echelle spectrometer I built for my master’s thesis at Northwestern. Counting bright spots would have given me two extra wavelengths the lamp never emitted. Reflections inside the prism had put a copy on either side of the main image.
+
+To measure the instrument’s resolution, I needed the width of the spot that followed the intended optical path. A white LED showed where the spectra fell on the camera. A neon lamp supplied wavelengths I could look up.
+
+## Start with two wavelengths you need to separate
+
+Two lines 0.05 nm apart near 600 nm give a design target of about 12,000 in resolving power, or wavelength divided by separation. A faint line can still disappear into the wing of a bright neighbor. Write down the expected brightness and exposure time alongside the wavelengths.
+
+## Fit a long spectrum onto one camera
+
+A curved mirror turns the light from the entrance slit into a nearly parallel beam. It strikes a steeply tilted echelle grating with 31.6 grooves per millimeter. The grating disperses light into many diffraction orders. Two different wavelengths in different orders can leave at the same angle.
+
+A prism spreads the orders apart in a second direction. A focusing mirror images them as narrow, slightly curved rows on the detector. That gives us a wide wavelength range on one camera and fine detail along each row. Subaru Telescope uses the same [principle of cross-dispersion](https://www.naoj.org/Instruments/HDS/ume/node6.html).
+
+*Figure: Labeled ray trace showing the entrance slit, collimating mirror, prism, echelle grating, focusing optics and detector.*
+
+Ray trace of the Northwestern prototype, from entrance slit to detector.
+
+## Map the rows with a white LED
+
+Before building the mounts, I traced the rays through the layout to check the clearance beneath the prism. On the bench, the harder problem was seeing whether all those rows came into focus at once. An emission lamp leaves dark gaps between its lines, which makes it hard to follow a whole row. That’s why I started with a white LED.
+
+A white LED lights up enough wavelengths to draw nearly continuous stripes across parts of the detector. I traced the bright stripes and used their curvature to predict where the rows ran through darker regions. Switching to neon with the optics in place turned those stripes into a pattern of individual spots on the same map.
+
+*Figure: White LED exposure showing two bright groups of closely spaced, curved diffraction orders on a dark detector.*
+
+The white-LED exposure from the prototype. Each fine stripe follows a diffraction order through the part of the spectrum illuminated by the LED.
+
+The blue feature of the LED near 450 nm helped me identify order 125 and assign numbers to neighboring rows. The dark gaps took more care. A curve fitted through a gap gave me a place to look for neon, even where the LED itself had supplied very little signal.
+
+The three images that caught my attention fell in a region I could bring into focus. The middle spot followed the primary path. The row map placed it in order 92, where I identified a line from neutral neon. Its wavelength in air is 614.306 nm in the [NIST neon line table](https://physics.nist.gov/PhysRefData/Handbook/Tables/neontable2_a.htm).
+
+## What 21 pixels told me
+
+For this exposure, a 105 µm fiber set the illuminated entrance width. I used 2 × 2 binning, which groups four camera pixels into one sample. A cut through the middle spot was 21 binned pixels wide at half its peak height. That’s its full width at half maximum, or FWHM.
+
+*Figure: Neon detector image above an intensity plot with the sampling row and the 21-pixel full width at half maximum marked.*
+
+The horizontal cut through the primary neon spot is marked above. The profile below gives its 21-binned-pixel width at half maximum.
+
+The average wavelength scale along order 92 was 2.33 picometers per binned pixel. Multiplying by 21 gives a line width of about 49 picometers, or 0.049 nm. Dividing 614.306 nm by 0.049 nm gives a **local resolving power of about 12,500**. That number belongs to one measured line at that entrance width.
+
+## Ask for the spectrum your experiment needs
+
+If you’re choosing a spectrometer, ask to see a line close to your wavelength with the entrance width and exposure time you plan to use. If you need several wavelength bands, ask for a line in each one. A narrower slit can sharpen a peak while rejecting light from a source that overfills the opening. You can try that trade-off in [Andor’s interactive slit-width simulation](https://andor.oxinst.com/learning/view/article/slit-width-pixel-size-and-spectral-resolution).
+
+If a weak line is hiding beside a bright one in your experiment, send us the wavelengths, their approximate relative brightness, and the exposure time you have. [Discuss your spectrum with Opticco](https://opticco.tech/#contact).
+
+### How We Build Field-Ready Optical Prototypes in Under a Week
+
+https://opticco.tech/blog/carbon-fiber-optical-prototypes/ · Aleksa Pjanic, Founder & CEO · 2026-12-04
+
+A mirror mount can look perfect in CAD until you try to reach its adjustment screw with the housing in place. If the screw needs to face the other way, how much of the instrument do you have to rebuild? On our echelle spectrometer, that change can be as small as one printed part.
+
+At Opticco, we combine 3D-printed carbon-fiber-reinforced joints with stock carbon-fiber tubes. Once the design is set and the optics and hardware are on hand, we can build and align an optical prototype for its first field trial in less than a week.
+
+*Figure: Open echelle spectrometer on a lab bench with black carbon-fiber tubes running between its optical mounts.*
+
+The Northwestern prototype with the cover off. The long black tubes connect the mounts that hold the optics.
+
+## Where the frame gets its dimensional stability
+
+The distance from the entrance slit to the mirror that collimates its light is one dimension worth protecting. In our frame, long tubes set distances like that. Each is pultruded, meaning continuous carbon fibers are pulled lengthwise through a die. This makes the tube stiff along its axis and gives it very low [thermal expansion in that direction](https://www.tapplastics.com/image/pdf/Pultruded_Carbon_Rods__Tubes.pdf).
+
+At the ends of the tubes, we print the sockets and angled joints in carbon-fiber-reinforced polyphenylene sulfide (PPS-CF). These short parts locate three-point mounts so we can adjust each optic on the bench. The short fibers in a filament tend to follow the nozzle path. Researchers have measured how this changes [thermal expansion along and across a printed bead](https://doi.org/10.3390/polym13213637).
+
+## Where we save time
+
+Once we have the optical layout, we transfer the positions and angles into mechanical CAD. We can cut the tubes and prepare the adjustment hardware while the joints print. When the parts come together, the cut lengths establish the spacing and the screws let us steer the beam onto the detector.
+
+The access door for our entrance slit shows what this buys us. The door needs room for a tool, a guide that centers it as it closes, and a stop that limits how far it squeezes the gasket. We can change the lip in the printed cover and try that fit again without remaking the frame that holds the mirrors.
+
+*Figure: CAD view of the echelle chassis showing long tubes meeting angled joints at the mirror mounts.*
+
+The mechanical layout shows which spans are cut from tube stock and where a custom joint sets a mount’s angle.
+
+## How far does a 100 mm support move?
+
+For my Northwestern thesis, I modeled a freely expanding support with 95 mm of tube and just 5 mm of printed joint along its axis. I assumed axial expansion of 0.5 parts per million per degree Celsius for the tube and 15 for the joint. Changing how much of the span each material occupies changes the predicted growth during a uniform 10 °C rise.
+
+| **Tube length** | **Printed joint length** | **Predicted growth** |
+|-----------------|--------------------------|----------------------|
+| 95 mm           | 5 mm                     | 1.23 µm              |
+| 80 mm           | 20 mm                    | 3.40 µm              |
+
+In the first design, a 100 mm support grows by just over one thousandth of a millimeter. Giving the printed joint another 15 mm of that span nearly triples the predicted motion. If we need more room for a screw or a thicker wall, we can add material around the tube and keep the distance from the tube end to the mount short.
+
+## A check you can repeat in the field
+
+For a spectrometer, take a reference-lamp exposure on the bench and repeat it after setting up at the site, using the same fiber, entrance setting and exposure. Compare both the position and the width of one isolated line. A line that shifts sideways calls for a wavelength-calibration check. A line that broadens gives you a reason to look at focus and how the fiber illuminates the entrance.
+
+If you’re planning a field trial, send us a sketch, the distance or angle you need to hold, and the temperature range you expect at the site. [Talk through your prototype with Opticco](https://opticco.tech/#contact).

@@ -5,7 +5,7 @@ description: Answer questions about Opticco LLC (echelle spectrometers, custom o
 
 # Opticco LLC
 
-Opticco LLC is an Illinois-based optical instrumentation company founded by Aleksa Pjanic (Founder & CEO). It designs, prototypes, and manufactures optical instruments and custom optics assemblies, combining echelle spectroscopy, low-CTE optical structures, and precision optomechanics for research, industrial instrumentation, and aerospace development.
+Opticco LLC is an Illinois-based optical instrumentation company founded by Aleksa Pjanic (Founder & CEO), who earned a master's degree in electrical engineering at Northwestern University and built and tested an echelle spectrometer for his thesis. It designs, prototypes, and manufactures optical instruments and custom optics assemblies, combining echelle spectroscopy, low-CTE optical structures, and precision optomechanics for research, industrial instrumentation, and aerospace development.
 
 ## Where the facts are
 

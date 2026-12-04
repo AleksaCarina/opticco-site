@@ -1,6 +1,6 @@
 # Opticco LLC
 
-> Opticco LLC is an Illinois-based optical instrumentation company founded by Aleksa Pjanic. It designs, prototypes, and manufactures optical instruments and custom optics assemblies, bringing together echelle spectroscopy, low-CTE optical structures, and precision optomechanics for research, industrial instrumentation, and aerospace development.
+> Opticco LLC is an Illinois-based optical instrumentation company founded by Aleksa Pjanic, who holds a master's degree in electrical engineering from Northwestern University. It designs, prototypes, and manufactures optical instruments and custom optics assemblies, bringing together echelle spectroscopy, low-CTE optical structures, and precision optomechanics for research, industrial instrumentation, and aerospace development.
 
 Status: the echelle spectrometer platform is at the prototype and development stage. CubeSat spectrometers and space optical assemblies are development capabilities; flight qualification has not been established. Contact Opticco for current measured performance, configuration options, and availability.
 
@@ -17,6 +17,11 @@ Status: the echelle spectrometer platform is at the prototype and development st
 - [About Opticco](https://opticco.tech/#about): Combines photonics, electrical engineering, and optomechanical design. Welcomes inquiries from university laboratories, instrument developers, industrial research teams, and aerospace payload partners.
 - [Questions about custom optical projects](https://opticco.tech/#questions): What Opticco can design and manufacture, what low-CTE assemblies are used for, CubeSat availability, and what to send for a project.
 - [Contact](mailto:aleksa.pjanic@opticco.tech): Aleksa Pjanic, Founder & CEO. For custom optics design, optical assembly prototyping and manufacturing, spectrometer development, technical collaborations, or investment inquiries.
+
+## Blog
+
+- [How to Build an Echelle Spectrometer and Test Its Resolution](https://opticco.tech/blog/building-an-echelle-spectrometer/): Follow an echelle spectrometer build from optical layout to a 614 nm neon line. See how a white LED, a prism and 21 camera pixels reveal its resolution.
+- [How We Build Field-Ready Optical Prototypes in Under a Week](https://opticco.tech/blog/carbon-fiber-optical-prototypes/): See how 3D-printed carbon-fiber joints and stock tubes let Opticco build a field-ready optical prototype in under a week and control thermal expansion.
 
 ## Optional
 

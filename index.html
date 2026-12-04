@@ -52,7 +52,11 @@
       "founder": {
         "@type": "Person",
         "name": "Aleksa Pjanic",
-        "jobTitle": "Founder and CEO"
+        "jobTitle": "Founder and CEO",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Northwestern University"
+        }
       },
       "contactPoint": {
         "@type": "ContactPoint",
@@ -606,9 +610,19 @@ img{display:block;max-width:100%}
 .ab-base{position:absolute;left:0;right:0;bottom:0;padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:12px;color:#fff;transition:opacity .35s ease,transform .5s var(--ease)}
 .ab-name{font-size:clamp(26px,2.4vw,36px);font-weight:600;line-height:1.02;letter-spacing:-.035em}
 .ab-role{display:inline-flex;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(5,6,26,.4);font-size:13px}
-.ab-over{position:absolute;inset:0;padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(165deg,rgba(26,33,120,.96),rgba(59,91,255,.9));opacity:0;transition:opacity .45s ease}
+.ab-over{position:absolute;inset:0;padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;justify-content:flex-start;color:#fff;background:linear-gradient(165deg,rgba(26,33,120,.96),rgba(59,91,255,.9));opacity:0;transition:opacity .45s ease}
 .ab-over>*{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .6s var(--ease)}
 .ab-over .ab-r{display:block;margin-top:10px;font-size:15px;color:rgba(255,255,255,.85)}
+/* Aleksa's bio: the long version on a full-size card, the short one when the card is phone-narrow */
+.ab-card{container-type:inline-size}
+.ab-bio{margin-top:clamp(14px,4.5cqi,22px);color:rgba(255,255,255,.9);font-size:clamp(13px,3.15cqi,14.5px);line-height:1.55}
+.ab-bio p{margin:0}
+.ab-bio-long p+p{margin-top:.8em}
+.ab-bio-short{display:none;font-size:clamp(13px,4.1cqi,15px)}
+@container (max-width: 399px){.ab-bio-long{display:none}.ab-bio-short{display:block}}
+@container (max-width: 340px){.ab-card .ab-over .ab-loc{display:none}.ab-card .ab-over .ab-r{margin-top:6px}}
+.ab-foot{margin-top:auto;padding-top:16px}
+.ab-card:hover .ab-over>.ab-bio,.ab-card:focus-within .ab-over>.ab-bio,.ab-card.is-open .ab-over>.ab-bio{transition-delay:.05s}
 .ab-over .ab-loc{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85)}
 .ab-over .ab-loc i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff}
 .ab-mail{display:inline-flex;align-items:center;gap:10px;max-width:100%;height:46px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:14px;font-weight:600;overflow-wrap:anywhere;transition:background .25s ease}
@@ -893,6 +907,7 @@ img{display:block;max-width:100%}
     <a href="#custom-optical-assemblies">Assemblies</a>
     <a href="#space-cubesat">Space</a>
     <a href="#technology">Technology</a>
+    <a href="/blog/">Blog</a>
   </nav>
   <div class="bar-end">
     <a href="#contact" class="bar-cta">Contact <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
@@ -912,6 +927,7 @@ img{display:block;max-width:100%}
       <li><a href="#custom-optical-assemblies" style="--i:1"><span class="num">02</span><span class="lbl">Assemblies</span><span class="arrow" aria-hidden="true">→</span></a></li>
       <li><a href="#space-cubesat" style="--i:2"><span class="num">03</span><span class="lbl">Space</span><span class="arrow" aria-hidden="true">→</span></a></li>
       <li><a href="#technology" style="--i:3"><span class="num">04</span><span class="lbl">Technology</span><span class="arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="/blog/" style="--i:4"><span class="num">05</span><span class="lbl">Blog</span><span class="arrow" aria-hidden="true">→</span></a></li>
     </ol>
     <div class="menu-foot">
       <a href="#contact" class="btn-neon menu-cta"><span class="glass" aria-hidden="true"></span>Contact</a>
@@ -1186,12 +1202,19 @@ img{display:block;max-width:100%}
     <div class="ab-grid">
       <article class="ab-card" tabindex="0" aria-label="Aleksa Pjanic, Founder and CEO of Opticco LLC">
         <span class="ab-spec" aria-hidden="true"></span>
-        <img class="ab-photo" src="images/aleksa-pjanic.webp" alt="Portrait of Aleksa Pjanic, founder and CEO of Opticco" width="960" height="878" loading="lazy" decoding="async">
+        <img class="ab-photo" src="images/aleksa-pjanic-portrait.webp" alt="Portrait of Aleksa Pjanic, founder and CEO of Opticco" width="960" height="878" loading="lazy" decoding="async">
         <div class="ab-shade" aria-hidden="true"></div>
         <div class="ab-base"><span class="ab-name">Aleksa Pjanic</span><span class="ab-role">Founder &amp; CEO</span></div>
         <div class="ab-over">
           <div><span class="ab-name">Aleksa Pjanic</span><span class="ab-r">Founder &amp; CEO</span></div>
-          <div>
+          <div class="ab-bio">
+            <div class="ab-bio-long">
+              <p>I founded Opticco LLC after earning my master’s degree in electrical engineering from Northwestern University. For my thesis, I built and tested an echelle spectrometer, an instrument that distinguishes closely spaced wavelengths of light. That prototype laid the groundwork for the instruments we build today.</p>
+              <p>As CEO, I lead the design and testing of compact spectrometers for research laboratories. I work on everything from carbon fiber frames that hold the optics in alignment to interchangeable slits that control how much light enters the instrument. My goal is to make high-resolution spectroscopy accessible to researchers with limited budgets and bench space.</p>
+            </div>
+            <p class="ab-bio-short">I founded Opticco LLC after earning my master’s degree in electrical engineering from Northwestern University, where I built and tested an echelle spectrometer for my thesis. As CEO, I now lead the development of compact, high-resolution spectrometers for research laboratories.</p>
+          </div>
+          <div class="ab-foot">
             <p class="ab-loc"><i aria-hidden="true"></i>Opticco LLC · Illinois, United States</p>
             <a class="ab-mail" href="mailto:aleksa.pjanic@opticco.tech">aleksa.pjanic@opticco.tech <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
           </div>
@@ -1283,6 +1306,7 @@ img{display:block;max-width:100%}
           <li><a href="#technology">Technology</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#questions">FAQ</a></li>
+          <li><a href="/blog/">Blog</a></li>
         </ul>
       </nav>
       <div class="ft-col">

@@ -1,8 +1,9 @@
 # opticco.tech
 
-Static one-page site. No build step.
+Static site. No build step.
 
 - `index.html`, `app.js` (page script, deferred), `images/`, `fonts/` (self-hosted, SIL OFL 1.1), favicons
+- `blog/index.html` and `blog/<post>/index.html`; post images and share images in `images/blog/`
 - For AI agents: `llms.txt`, `llms-full.txt`, `ard.json` (also served at `/.well-known/ard.json`), `skills/opticco/SKILL.md`
 - For crawlers: `robots.txt`, `sitemap.xml`
 - `vercel.json`: redirects for the old image URLs, the ARD rewrite, cache headers
